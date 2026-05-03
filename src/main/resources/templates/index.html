@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>TaskFlow</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<h1>TaskFlow</h1>
+
+<h2>Add Task</h2>
+<form action="/tasks" method="post">
+    <input type="text" name="title" placeholder="Title" required><br><br>
+    <input type="text" name="description" placeholder="Description"><br><br>
+    <input type="date" name="deadline"><br><br>
+    <button type="submit">Add Task</button>
+</form>
+
+<hr>
+
+<h2>Task List</h2>
+
+<div th:each="task : ${tasks}">
+    <p>
+        <b th:text="${task.title}"></b> -
+        <span th:if="${task.completed}">✅ Completed</span>
+<span th:unless="${task.completed}">⏳ Pending</span>
+<br>
+        <span th:text="${task.description}"></span>
+        <br>
+        Deadline: <span th:text="${task.deadline}"></span>
+    </p>
+
+    <form th:action="@{/tasks/{id}/toggle(id=${task.id})}" method="post">
+        <button type="submit">Complete</button>
+    </form>
+
+    <form th:action="@{/tasks/{id}/delete(id=${task.id})}" method="post">
+        <button type="submit">Delete</button>
+    </form>
+
+    <hr>
+</div>
+
+</body>
+</html>
